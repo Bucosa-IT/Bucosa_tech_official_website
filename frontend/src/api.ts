@@ -1,5 +1,5 @@
 const configuredApi = import.meta.env.VITE_API_URL?.trim();
-const API = (configuredApi || "https://bucosa-tech-official-website.bucosatechofficial.workers.dev").replace(/\/+$/, "");
+const API = (configuredApi || "https://bucosa-tech-official-website-8.bucosatechofficial.workers.dev").replace(/\/+$/, "");
 
 export async function request<T = any>(
   path: string,
