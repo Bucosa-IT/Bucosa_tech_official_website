@@ -14,4 +14,4 @@ migrations_dir = "../database/migrations"
 # bucket_name = "bucosa-tech-media"
 
 [vars]
-APP_ORIGIN = "http://localhost:5173"
+APP_ORIGIN = "https://bucosa-tech-official-website-9.bucosatechofficial.workers.dev"
