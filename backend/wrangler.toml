@@ -4,7 +4,7 @@ compatibility_date = "2024-12-01"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "bucosa-tech-db"
+database_name = "bucosa_tech_db"
 database_id = "b25ce2fb-c477-4bc4-bb61-b24fb79ee1ef"
 migrations_dir = "../database/migrations"
 
