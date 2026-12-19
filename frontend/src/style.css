@@ -7,3 +7,8 @@
 
 /* Contact message administration */
 .message-preview{display:block;max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin-top:6px}.message-status{border:1px solid #dce2e9;border-radius:5px;padding:8px;background:#fff;color:#344256;min-width:112px}.admin-wrap td a{color:var(--green);text-decoration:none}
+
+
+/* Contact page social links */
+.social-follow{margin-top:42px}.social-follow h2{font-size:24px;margin:0 0 8px}.social-follow>p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 18px}.social-links{display:flex;flex-wrap:wrap;gap:12px}.social-links a{display:inline-flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;color:var(--navy);text-decoration:none;font-size:13px;font-weight:700;transition:border-color .2s,color .2s,background .2s}.social-links a svg{width:18px;height:18px;color:var(--green)}.social-links a:hover{border-color:var(--green);background:#f3f8f5;color:var(--green)}
+@media(max-width:560px){.social-links{gap:9px}.social-links a{padding:10px 12px}}
