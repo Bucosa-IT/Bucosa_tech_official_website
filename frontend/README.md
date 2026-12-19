@@ -1,25 +1,21 @@
 # Frontend
 
-The public Bucosa Tech website and the administration interface.
+React + TypeScript + Vite public website and administration interface.
 
-## Proposed stack
-- React + TypeScript + Vite
-- Tailwind CSS
-- React Router
-- Shared design tokens and reusable UI components
-- PWA support (added after the core application)
+## Local development
 
-## Responsibilities
-- Render the approved responsive public UI.
-- Render a separate, responsive administration UI.
-- Load all editable website content through the backend API.
-- Never hardcode database-managed projects, members, programs, contact details, or page copy into UI components.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## Public pages
-Home, About, Members, Marketplace, Project Details, and Contact.
+Set `VITE_API_URL` to the Hono API origin. Build with `npm run build`; output is written to `dist/`.
 
-## Admin areas
-Overview, Members, Projects, Categories, Programs, Messages, Site Content, Administrators, and Settings.
+## Implemented pages
+Home, About, Members, Marketplace, and Contact. Public project/member/program/site content is requested from the API; unpublished records are not returned by public endpoints.
 
-## Data rule
-Public pages consume published records only. Draft and archived records remain private to authorized administrators.
+## Admin
+Open Administration from the navigation and authenticate with the API key configured as the backend Worker secret. The initial admin screen supports project create/edit/archive and displays member records. The API also exposes member management and contact-message endpoints; their complete admin screens are not yet included.
+
+The current admin key flow is an initial development gate, not a production multi-user identity system. Do not expose the key or commit it to source control.
