@@ -6,7 +6,7 @@ async function load(){setLoading(true);setError("");try{const [p,m,g,c]=await Pr
 async function loadAdmin(key=token){try{const [p,m]=await Promise.all([request<{items:Project[]}>("/api/admin/projects",{},key),request<{items:Member[]}>("/api/admin/members",{},key)]);setProjects(p.items||[]);setMembers(m.items||[]);}catch(e:any){setNotice(e.message);}}
 useEffect(()=>{load()},[]);
 const go=(p:string)=>{setPage(p);setAdmin(false);setMobile(false);window.scrollTo(0,0)};
-async function login(e:any){e.preventDefault();try{await request("/api/admin/verify",{method:"POST",body:JSON.stringify({key:loginKey})});sessionStorage.setItem("bucosa_admin_token",loginKey);setToken(loginKey);setAdmin(true);setNotice("Administrator access verified.");await loadAdmin(loginKey);}catch(e:any){setNotice(e.message)}}
+async function login(e:any){e.preventDefault();try{await request("/api/admin/verify",{method:"POST",body:JSON.stringify({key:loginKey})},loginKey);sessionStorage.setItem("bucosa_admin_token",loginKey);setToken(loginKey);setAdmin(true);setNotice("Administrator access verified.");await loadAdmin(loginKey);}catch(e:any){setNotice(e.message)}}
 async function saveProject(e:any){e.preventDefault();try{await request(editing?"/api/admin/projects/"+editing:"/api/admin/projects",{method:editing?"PUT":"POST",body:JSON.stringify(form)},token);setNotice("Project saved.");setForm(emptyProject);setEditing(null);await loadAdmin(token);}catch(e:any){setNotice(e.message)}}
 async function removeProject(id:number){if(!confirm("Archive this project?"))return;try{await request("/api/admin/projects/"+id,{method:"DELETE"},token);await loadAdmin(token);setNotice("Project archived.");}catch(e:any){setNotice(e.message)}}
 const nav=["Home","About","Members","Marketplace","Contact"];
