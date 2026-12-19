@@ -4,3 +4,6 @@
 
 /* Member administration */
 .admin-wrap .project-form label textarea{resize:vertical;min-height:92px}.admin-wrap .small-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Contact message administration */
+.message-preview{display:block;max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin-top:6px}.message-status{border:1px solid #dce2e9;border-radius:5px;padding:8px;background:#fff;color:#344256;min-width:112px}.admin-wrap td a{color:var(--green);text-decoration:none}
