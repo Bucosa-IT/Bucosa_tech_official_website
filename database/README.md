@@ -1,29 +1,24 @@
 # Database
 
-Database schema, migrations, seed utilities, and relationship documentation.
+Cloudflare D1 (SQLite) schema and migrations. The initial migration creates:
+- `projects` — project descriptions, links, media URL metadata, featured flag and publication status.
+- `members` — member profiles and publication status.
+- `programs` — programme content.
+- `contact_messages` — public contact form submissions.
+- `site_content` — editable page copy.
+- `site_settings` — public site settings.
 
-## Proposed storage
-- Cloudflare D1 for relational application data.
-- Cloudflare R2 for uploaded images and other media objects.
-- Drizzle ORM for schema definitions and migrations.
+## Create and migrate the database
 
-## Planned entities
-- members
-- projects
-- project_images
-- project_members
-- project_categories
-- programs
-- contact_messages
-- site_content
-- site_settings
-- Better Auth-managed authentication tables and administrator role data
+From `backend/`:
 
-## Data principles
-- One source of truth for editable website content.
-- Use normalized relations for project contributors and categories.
-- Store R2 object keys and metadata in D1, not image binaries.
-- Add appropriate foreign keys, uniqueness constraints, indexes, and migration history.
-- Public API queries expose published records only.
+```bash
+npx wrangler d1 create bucosa-tech-db
+# Copy the returned database_id into wrangler.toml
+npx wrangler d1 migrations apply bucosa-tech-db --local
+npx wrangler d1 migrations apply bucosa-tech-db --remote
+```
 
-The detailed schema will be finalized before migrations are created.
+The schema is defined in `migrations/0001_initial.sql`. Do not insert invented member or project records. Add actual organizational content through the admin API.
+
+D1 stores structured records. Image fields currently store URLs; R2-backed upload workflows have not yet been implemented.
