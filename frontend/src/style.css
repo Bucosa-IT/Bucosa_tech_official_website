@@ -69,3 +69,18 @@ table{font-size:12px}th{font:600 9px var(--mono);letter-spacing:.1em}td{padding:
 .login{border-radius:5px;box-shadow:0 20px 60px #101d3510}
 @media(max-width:850px){.community-section{grid-template-columns:1fr;gap:32px;padding:60px 7vw}.market-feature{grid-template-columns:1fr}.market-feature>img,.market-feature-art{min-height:250px;height:250px}.admin-wrap{margin-top:30px}}
 @media(max-width:560px){.top{height:70px}.nav{top:70px}.hero{min-height:auto;padding:66px 24px 38px}.hero h1{font-size:43px}.section{padding:68px 22px}.intro-grid{gap:15px}.projects-section{padding-top:60px}.community-section{padding:55px 22px}.community-copy h2{font-size:32px}.market-feature{margin:32px 0 50px}.market-feature-copy{padding:25px}.market-grid-heading h2{font-size:25px}.admin-wrap{padding:0 14px 60px}.admin-head{padding:24px;gap:18px}.admin-wrap .panel{padding:18px}.contact-form{padding:22px}}
+
+/* DRC community homepage identity */
+.brand-admin-entry{border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.brand-admin-entry img{display:block;width:58px;height:58px;object-fit:contain;border-radius:50%}
+.brand-admin-entry:focus-visible{outline:3px solid var(--yellow);outline-offset:5px;border-radius:50%}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;background-image:url("https://raw.githubusercontent.com/Bucosa-IT/Bucosa_tech_official_website/main/assets/bucosa_tech.jpeg");background-repeat:no-repeat;background-position:78% 50%;background-size:min(58vw,690px);opacity:.16;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at 78% 50%,#000 24%,transparent 72%);pointer-events:none}
+.hero-copy{max-width:680px}
+.hero h1{max-width:760px;font-size:clamp(42px,5.2vw,70px);line-height:1.06}
+.drc-art{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.drc-silhouette{position:relative;z-index:1;width:min(390px,92%);max-height:390px;object-fit:contain;opacity:.34;filter:brightness(0) invert(1) drop-shadow(0 20px 38px #0005);mix-blend-mode:screen}
+.drc-art-label{position:relative;z-index:2;margin-top:-8px;color:#d7e2ed;font:600 9px var(--mono);letter-spacing:.18em;text-align:center}
+.hero-bottom{position:relative;z-index:2}
+@media(max-width:850px){.brand-admin-entry img{width:52px;height:52px}.hero::before{background-position:72% 45%;background-size:90vw;opacity:.12}.drc-art{min-height:300px}.drc-silhouette{width:min(310px,82%);max-height:300px}}
+@media(max-width:560px){.brand-admin-entry img{width:46px;height:46px}.hero::before{background-position:center 55%;background-size:120vw;opacity:.10}.drc-art{min-height:245px;margin-top:8px}.drc-silhouette{width:min(240px,78%);max-height:235px}.drc-art-label{font-size:8px;letter-spacing:.12em}.hero h1{font-size:clamp(38px,11vw,49px)}}
