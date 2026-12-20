@@ -79,9 +79,8 @@ table{font-size:12px}th{font:600 9px var(--mono);letter-spacing:.1em}td{padding:
 .hero-copy{max-width:680px}
 .hero h1{max-width:760px;font-size:clamp(42px,5.2vw,70px);line-height:1.06}
 .drc-art{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.drc-backdrop-mark{position:absolute;width:340px;height:340px;border-radius:50%;background-image:url("https://raw.githubusercontent.com/Bucosa-IT/Bucosa_tech_official_website/main/assets/bucosa_tech.jpeg");background-position:center;background-size:cover;opacity:.13;filter:grayscale(1);box-shadow:0 0 90px #0005}
 .drc-silhouette{position:relative;z-index:1;width:min(390px,92%);max-height:390px;object-fit:contain;opacity:.34;filter:brightness(0) invert(1) drop-shadow(0 20px 38px #0005);mix-blend-mode:screen}
 .drc-art-label{position:relative;z-index:2;margin-top:-8px;color:#d7e2ed;font:600 9px var(--mono);letter-spacing:.18em;text-align:center}
 .hero-bottom{position:relative;z-index:2}
 @media(max-width:850px){.brand-admin-entry img{width:52px;height:52px}.hero::before{background-position:72% 45%;background-size:90vw;opacity:.12}.drc-art{min-height:300px}.drc-silhouette{width:min(310px,82%);max-height:300px}}
-@media(max-width:560px){.brand-admin-entry img{width:46px;height:46px}.hero::before{background-position:center 55%;background-size:120vw;opacity:.10}.drc-art{min-height:245px;margin-top:8px}.drc-backdrop-mark{width:230px;height:230px}.drc-silhouette{width:min(240px,78%);max-height:235px}.drc-art-label{font-size:8px;letter-spacing:.12em}.hero h1{font-size:clamp(38px,11vw,49px)}}
+@media(max-width:560px){.brand-admin-entry img{width:46px;height:46px}.hero::before{background-position:center 55%;background-size:120vw;opacity:.10}.drc-art{min-height:245px;margin-top:8px}.drc-silhouette{width:min(240px,78%);max-height:235px}.drc-art-label{font-size:8px;letter-spacing:.12em}.hero h1{font-size:clamp(38px,11vw,49px)}}
