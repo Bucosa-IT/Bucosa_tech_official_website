@@ -1824,3 +1824,97 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   grid-template-columns:minmax(0,560px);
   justify-content:start;
 }
+
+
+/* Home hero: full-width logo watermark behind the requested copy and actions. */
+.public-main .hero{
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:clamp(570px,66vw,720px);
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 78% 48%,#6f80672e 0%,transparent 42%),
+    linear-gradient(118deg,#251820 0%,#351e28 62%,#49303a 100%);
+}
+.public-main .hero-copy{
+  position:relative;
+  z-index:3;
+  width:min(100%,850px);
+  max-width:850px;
+}
+.public-main .hero h1{max-width:17ch}
+.public-main .hero-art.drc-art.hero-logo-watermark{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  max-height:none;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  pointer-events:none;
+}
+.public-main .hero-logo-watermark .bucosa-hero-logo{
+  position:absolute;
+  top:50%;
+  right:clamp(12px,7vw,110px);
+  display:block;
+  width:min(52vw,610px);
+  max-width:610px;
+  max-height:none;
+  height:auto;
+  aspect-ratio:1;
+  transform:translateY(-50%);
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  object-fit:contain;
+  opacity:.17;
+  mix-blend-mode:screen;
+}
+.public-main .hero::after{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  content:"";
+  pointer-events:none;
+  background:linear-gradient(90deg,#351e2810 0%,#351e2808 55%,#351e2820 100%);
+}
+@media(max-width:850px){
+  .public-main .hero{
+    display:flex;
+    min-height:590px;
+    padding:64px 28px 48px;
+  }
+  .public-main .hero-logo-watermark .bucosa-hero-logo{
+    top:auto;
+    right:-10%;
+    bottom:-8%;
+    width:min(82vw,470px);
+    transform:none;
+    opacity:.14;
+  }
+  .public-main .hero-copy{max-width:760px}
+}
+@media(max-width:650px){
+  .public-main .hero{
+    min-height:620px;
+    padding:54px 20px 42px;
+  }
+  .public-main .hero-logo-watermark .bucosa-hero-logo{
+    right:-22%;
+    bottom:-2%;
+    width:min(112vw,430px);
+    opacity:.12;
+  }
+  .public-main .hero h1{max-width:13ch}
+  .public-main .hero-copy>p{max-width:34ch}
+}
