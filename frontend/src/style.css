@@ -887,3 +887,169 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .member-card>.member-card-body>.member-meta{display:flex;grid-column:auto;grid-row:auto;align-items:center;gap:6px;margin:0}
 .member-card>.member-card-body>.member-card-footer{display:flex;grid-column:auto;grid-row:auto;margin-top:auto}
 .admin-wrap .login{padding:28px}
+
+
+/* Requested final pass: neutral Bucosa admin chrome + original Instagram-style member rows. */
+.top.admin-topbar{
+  height:62px;
+  padding:0 26px;
+  background:#fff;
+  border-bottom:1px solid #e6e1dc;
+  box-shadow:none;
+}
+.admin-topbar .brand-admin-entry img{width:40px;height:40px;border-radius:4px;object-fit:contain;background:#fff}
+.admin-brand-heading{color:#351e28}
+.admin-brand-heading strong{color:#351e28}
+.admin-brand-heading span{color:#756d72}
+.admin-site-link,.admin-site-link:hover{color:#52644c}
+.admin-head{margin-bottom:22px;padding:0 0 18px;border-bottom:1px solid #e6e1dc}
+.admin-title{display:none}
+.admin-head-actions{margin-left:auto}
+.admin-head-actions .btn.outline{border-color:#d8d1ca;background:#fff;color:#351e28}
+.admin-head-actions .btn.outline:hover{border-color:#6f8067;background:#f5f7f2}
+.admin-sidebar{border-right-color:#e6e1dc}
+.admin-nav-item{color:#51494d}
+.admin-nav-item:hover{background:#f5f3ef;color:#351e28}
+.admin-nav-item.active,.admin-nav-item.active:hover{background:#eef1eb;color:#40533b}
+.admin-nav-item.active>svg{color:#6f8067}
+.admin-main>.panel>.section-head .btn.primary,
+.form-actions .btn.primary,.login .btn{background:#6f8067;color:#fff;box-shadow:none}
+.admin-main>.panel>.section-head .btn.primary:hover,
+.form-actions .btn.primary:hover,.login .btn:hover{background:#52644c;transform:none}
+.project-form input:focus,.project-form textarea:focus,.project-form select:focus,.login input:focus{border-color:#6f8067;box-shadow:0 0 0 1px #6f8067;outline:0}
+.admin-quick-actions b,.admin-main .small-btn{color:#52644c}
+.admin-main .small-btn:hover{background:#f0f3ed}
+.admin-main .small-btn{border-color:#d8ddd3}
+.login .text-btn{color:#52644c}
+
+/* Restore the compact Instagram-inspired social directory from the earlier member design. */
+.member-directory{max-width:1040px}
+.member-grid{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin-top:34px;
+  padding:8px 22px;
+  border:1px solid #e9e4e6;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 16px 42px #351e2809;
+}
+.member-card{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  position:relative;
+  min-width:0;
+  padding:15px 8px;
+  border:0;
+  border-bottom:1px solid #eee9eb;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  transition:background .18s ease,transform .18s ease;
+}
+.member-card:last-child{border-bottom:0}
+.member-card:hover{background:#fbf8f7;transform:translateX(3px);box-shadow:none}
+.member-card-photo{
+  display:block;
+  width:66px;
+  height:66px;
+  min-width:66px;
+  overflow:hidden;
+  border-radius:50%;
+  background:#eef2eb;
+}
+.member-card-photo>img{display:block;width:100%;height:100%;object-fit:cover}
+.member-card-photo .member-avatar-placeholder{display:grid;width:100%;height:100%;place-items:center;background:#eef2eb;color:#6f8067}
+.member-card>.member-card-body{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  column-gap:16px;
+  row-gap:3px;
+  flex:1;
+  min-width:0;
+  padding:0;
+}
+.member-card-heading{display:contents}
+.member-card-heading h3{
+  grid-column:1;
+  grid-row:1;
+  margin:0;
+  color:#30232a;
+  font-size:15px;
+  font-weight:750;
+  line-height:1.45;
+  letter-spacing:-.025em;
+}
+.member-card-heading p{
+  grid-column:1;
+  grid-row:2;
+  margin:0;
+  color:#6f8067;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.5;
+}
+.member-card>.member-card-body>.member-meta{
+  grid-column:1;
+  grid-row:3;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:0;
+}
+.member-card .member-meta-chip,.member-card .member-meta-chip.campus{
+  width:max-content;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#6f8067;
+  font-size:10px;
+  font-weight:600;
+  text-transform:capitalize;
+}
+.member-card .member-meta-chip.campus{color:#8a7b82}
+.member-card .member-meta-chip+.member-meta-chip:before{content:"·";margin-right:6px;color:#b3a9ad}
+.member-card .member-card-bio{
+  grid-column:1;
+  grid-row:4;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  margin:2px 0 0;
+  color:#746970;
+  font-size:11px;
+  line-height:1.55;
+}
+.member-card>.member-card-body>.member-card-footer{
+  grid-column:2;
+  grid-row:1 / span 4;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:8px;
+  margin:0;
+  padding:0;
+  border:0;
+}
+.member-card .member-whatsapp{font-size:10px;color:#16834b}
+.member-card .member-profile-link{font-size:11px;color:#a94a35}
+.member-card:focus-visible{outline:3px solid #ff5c34;outline-offset:2px;border-radius:10px}
+.directory-controls{margin-top:28px}
+@media(max-width:560px){
+  .top.admin-topbar{padding:0 12px}
+  .admin-head{margin-bottom:15px}
+  .member-grid{margin-top:26px;padding:5px 12px;border-radius:15px}
+  .member-card{gap:12px;padding:13px 4px}
+  .member-card-photo{width:54px;height:54px;min-width:54px}
+  .member-card>.member-card-body{column-gap:8px}
+  .member-card-heading h3{font-size:13px}
+  .member-card-heading p,.member-card .member-meta-chip,.member-card .member-meta-chip.campus{font-size:10px}
+  .member-card .member-card-bio{-webkit-line-clamp:2;font-size:10px}
+  .member-card .member-profile-link{font-size:10px}
+}
