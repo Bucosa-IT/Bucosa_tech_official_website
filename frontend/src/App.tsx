@@ -18,18 +18,16 @@ const nav=[{label:"Home"},{label:"About"},{label:"Members"},{label:"Marketplace"
 return <><header className={isAdminHost?"top admin-topbar":"top"}><button type="button" className="brand brand-admin-entry" onClick={()=>{if(isAdminHost){setAdmin(true);setPage("Admin");setMobile(false);if(token)loadAdmin(token)}else{go("Home")}}} aria-label="Bucosa Tech home" title="Home"><img src="https://raw.githubusercontent.com/Bucosa-IT/Bucosa_tech_official_website/main/assets/bucosa_tech.jpeg" alt="Bucosa Tech official logo"/></button>{isAdminHost&&<div className="admin-brand-heading"><strong>BUCOSA TECH</strong><span>Site administration</span></div>}<nav className={mobile?"nav open":"nav"} aria-label="Main navigation">{!isAdminHost&&nav.map(item=><button className={page===item.label&&!admin?"active":""} onClick={()=>{go(item.label);setMobile(false)}} key={item.label}><span>{item.label}</span></button>)}</nav>{isAdminHost&&<a className="admin-site-link" href="https://bucosatechofficial.tech" target="_blank" rel="noopener noreferrer">View site <ExternalLink size={14}/></a>}<button className="menu" onClick={()=>setMobile(!mobile)} aria-label="Toggle menu">{mobile?<X/>:<Menu/>}</button></header>
 {isAdminHost&&(admin||page==="Admin")?<main className="admin-wrap">{!token?<section className="login panel"><div className="eyebrow">BUCOSA TECH / ADMINISTRATION</div><h1>Administrator access</h1><form onSubmit={login}><label>Administrator key<input type="password" value={loginKey} onChange={e=>setLoginKey(e.target.value)} required autoComplete="current-password"/></label><button className="btn primary">Sign in <ArrowUpRight size={16}/></button></form><button className="text-btn" onClick={()=>go("Home")}>Return to website</button></section>:<>
 <div className="admin-head">
-  <div className="admin-title"><div className="django-breadcrumbs"><span>Home</span><span>/</span><strong>Site administration</strong></div><h1>Site administration</h1><p>Manage the public content and messages for Bucosa Tech.</p></div>
+  <div className="admin-title" aria-hidden="true"></div>
   <div className="admin-head-actions"><a className="btn outline" href="https://bucosatechofficial.tech" target="_blank" rel="noopener noreferrer"><ExternalLink size={16}/> View public site</a><button type="button" className="btn outline" onClick={()=>{sessionStorage.removeItem("bucosa_admin_token");setToken("");setAdmin(false);go("Home")}}><LogOut size={16}/> Sign out</button></div>
 </div>
 {notice&&<div className="notice" role="status">{notice}</div>}
 <div className="admin-dashboard-layout">
   <aside className="admin-sidebar" aria-label="Administration sections">
-    <div className="admin-sidebar-label">SITE MANAGEMENT</div>
-    <button type="button" className={"admin-nav-item "+(adminTab==="overview"?"active":"")} onClick={()=>setAdminTab("overview")}><Layers size={18}/><span>Dashboard</span></button>
+    <button type="button" className={"admin-nav-item "+(adminTab==="overview"?"active":"")} onClick={()=>setAdminTab("overview")}><Layers size={18}/><span>Overview</span></button>
     <button type="button" className={"admin-nav-item "+(adminTab==="projects"?"active":"")} onClick={()=>setAdminTab("projects")}><Code2 size={18}/><span>Projects</span><small>{projects.length}</small></button>
     <button type="button" className={"admin-nav-item "+(adminTab==="members"?"active":"")} onClick={()=>setAdminTab("members")}><Users size={18}/><span>Members</span><small>{members.length}</small></button>
     <button type="button" className={"admin-nav-item "+(adminTab==="messages"?"active":"")} onClick={()=>setAdminTab("messages")}><Mail size={18}/><span>Contact messages</span>{messages.filter(m=>m.status==="new").length>0&&<b className="admin-count">{messages.filter(m=>m.status==="new").length}</b>}</button>
-    <div className="admin-sidebar-note"><span className="admin-status-dot"></span><div><b>Workspace active</b><small>SITE CONTENT AND COMMUNICATIONS</small></div></div>
   </aside>
   <div className="admin-main">
     {adminTab==="overview"&&<>
