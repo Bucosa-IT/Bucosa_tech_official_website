@@ -469,3 +469,69 @@ h1,h2,h3,.brand{font-family:'JetBrains Mono',monospace;letter-spacing:-.045em}
   .member-card p{font-size:10px;-webkit-line-clamp:2}
   .member-card .card-more{font-size:10px}
 }
+
+
+/* Member directory metadata and direct WhatsApp contact */
+.member-card>div:last-child>.member-meta{
+  grid-column:1;
+  grid-row:2;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  margin-top:3px;
+}
+.member-card .member-meta-chip{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:4px 8px;
+  border:1px solid #dce9df;
+  border-radius:999px;
+  background:#edf5ee;
+  color:#42684a;
+  font:600 9px 'JetBrains Mono',monospace;
+  letter-spacing:.035em;
+  text-transform:capitalize;
+}
+.member-card .member-meta-chip.campus{
+  background:#f2f1f7;
+  border-color:#e5e1ed;
+  color:#665b7b;
+}
+.member-card .member-whatsapp{
+  grid-column:1;
+  grid-row:4;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  width:max-content;
+  max-width:100%;
+  margin-top:5px;
+  color:#168b54;
+  font:600 11px 'JetBrains Mono',monospace;
+  text-decoration:none;
+  transition:color .18s ease,background .18s ease;
+}
+.member-card .member-whatsapp svg{
+  width:17px;
+  height:17px;
+  flex:none;
+  color:#25d366;
+}
+.member-card .member-whatsapp:hover{
+  color:#0d693d;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.member-card .card-more{grid-row:1 / span 4}
+.member-card .member-whatsapp:focus-visible{
+  outline:2px solid #25d366;
+  outline-offset:4px;
+  border-radius:3px;
+}
+@media(max-width:560px){
+  .member-card .member-meta-chip{font-size:8px;padding:4px 7px}
+  .member-card .member-whatsapp{font-size:10px;gap:6px}
+  .member-card .member-whatsapp svg{width:16px;height:16px}
+}
