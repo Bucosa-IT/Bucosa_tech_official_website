@@ -1817,3 +1817,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){
   .public-main *, .public-topbar *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Member directory keeps a single search field after category filters are removed. */
+.public-main .directory-controls{
+  grid-template-columns:minmax(0,560px);
+  justify-content:start;
+}
